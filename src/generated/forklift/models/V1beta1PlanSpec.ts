@@ -386,6 +386,31 @@ then to the namespace default.
    * @required {false}
    */
   skipGuestConversion?: boolean;
+  /** skipNicMacAddress
+   * SkipNicMacAddress controls whether the source NIC MAC address is copied
+onto the target VM interface.
+Only applicable to vSphere sources. Ignored for other providers (EC2, Hyper-V, oVirt, OpenStack).
+- false (default): copy the source MAC when one is available and the
+  destination network allows it
+- true: do not set macAddress. KubeVirt assigns a MAC
+   *
+   * @required {false}
+   */
+  skipNicMacAddress?: boolean;
+  /** skipNicPciAddress
+   * SkipNicPciAddress controls whether the source NIC PCI address is copied
+onto the target VM interface.
+Only applicable to vSphere sources. Ignored for other providers (EC2, Hyper-V, oVirt, OpenStack).
+A vSphere PCI address can conflict with the OpenShift Virtualization PCI
+topology when the NIC is a conventional PCI device rather than PCI Express,
+for example when useVirtioTransitional is set for a legacy guest such as
+Windows Server 2003. The VM then fails to boot until pciAddress is removed.
+- false (default): copy the source PCI address when one is available
+- true: do not set pciAddress
+   *
+   * @required {false}
+   */
+  skipNicPciAddress?: boolean;
   /** skipZoneNodeSelector
    * SkipZoneNodeSelector controls whether to skip adding a zone-based node selector to
 migrated VMs. By default, the migration automatically reads the availability zone from
