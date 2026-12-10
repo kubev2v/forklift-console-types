@@ -34,13 +34,6 @@ can hold more than one address on it.
    * @required {false}
    */
   conditions?: V1beta1CopyApplianceStatusConditions[];
-  /** exporterImage
-   * The digest-tagged reference the container image is loaded under in the
-appliance's podman store. The orchestrator unit is rendered to run it.
-   *
-   * @required {false}
-   */
-  exporterImage?: string;
   /** exports
    * ApplianceExport is one disk the appliance publishes over NBD.
    *

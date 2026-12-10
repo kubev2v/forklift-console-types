@@ -116,6 +116,8 @@ vsphere:
   id?: string;
   /** instanceType
    * Selected InstanceType that will override the VM properties.
+Namespaced VirtualMachineInstancetype is tried first, then VirtualMachineClusterInstancetype.
+When set, CPU, memory, and resource requests are left unset so the instance type supplies them.
    *
    * @required {false}
    */
@@ -207,6 +209,13 @@ Examples:
    * @required {true}
    */
   pipeline: V1beta1PlanStatusMigrationVmsPipeline[];
+  /** preference
+   * Preference that overrides OS detection and common templates.
+Namespaced VirtualMachinePreference is tried first, then VirtualMachineClusterPreference.
+   *
+   * @required {false}
+   */
+  preference?: string;
   /** pvcNameTemplate
    * PVCNameTemplate is a template for generating PVC names for VM disks.
 Generated names must be valid DNS-1123 labels (lowercase alphanumerics, '-' allowed, max 63 chars).

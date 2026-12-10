@@ -11,7 +11,11 @@
  */
 
 import { V1beta1CopyApplianceTemplateSpecBaseDisk } from './V1beta1CopyApplianceTemplateSpecBaseDisk';
+import { V1beta1CopyApplianceTemplateSpecDatastore } from './V1beta1CopyApplianceTemplateSpecDatastore';
+import { V1beta1CopyApplianceTemplateSpecFolder } from './V1beta1CopyApplianceTemplateSpecFolder';
+import { V1beta1CopyApplianceTemplateSpecNetwork } from './V1beta1CopyApplianceTemplateSpecNetwork';
 import { V1beta1CopyApplianceTemplateSpecProvider } from './V1beta1CopyApplianceTemplateSpecProvider';
+import { V1beta1CopyApplianceTemplateSpecResourcePool } from './V1beta1CopyApplianceTemplateSpecResourcePool';
 import { V1beta1CopyApplianceTemplateSpecResources } from './V1beta1CopyApplianceTemplateSpecResources';
 import { V1beta1CopyApplianceTemplateSpecTransferNetwork } from './V1beta1CopyApplianceTemplateSpecTransferNetwork';
 
@@ -35,23 +39,23 @@ Defaults to the controller COPY_APPLIANCE_TEMPLATE_BUILDER_IMAGE setting when em
    */
   builderImage?: string;
   /** datastore
-   * Target vCenter datastore.
+   * Target vCenter datastore, identified by managed object ID.
    *
    * @required {true}
    */
-  datastore: string;
+  datastore: V1beta1CopyApplianceTemplateSpecDatastore;
   /** folder
-   * vCenter folder path (e.g. /Datacenter/vm).
+   * Target VM folder, identified by managed object ID.
    *
    * @required {true}
    */
-  folder: string;
+  folder: V1beta1CopyApplianceTemplateSpecFolder;
   /** network
-   * Port group for OVF network mapping.
+   * Port group for OVF network mapping, identified by managed object ID.
    *
    * @required {true}
    */
-  network: string;
+  network: V1beta1CopyApplianceTemplateSpecNetwork;
   /** nodeSelector
    * Optional node selector for the build pod.
    *
@@ -65,6 +69,12 @@ Defaults to the controller COPY_APPLIANCE_TEMPLATE_BUILDER_IMAGE setting when em
    * @required {true}
    */
   provider: V1beta1CopyApplianceTemplateSpecProvider;
+  /** resourcePool
+   * Resource pool for appliance clones, identified by managed object ID. If omitted, clones use the root pool of the template host's compute resource.
+   *
+   * @required {false}
+   */
+  resourcePool?: V1beta1CopyApplianceTemplateSpecResourcePool;
   /** resources
    * OVF hardware descriptor overrides.
    *

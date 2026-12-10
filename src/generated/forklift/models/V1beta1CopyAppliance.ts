@@ -47,11 +47,7 @@ More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-
    */
   metadata?: IoK8sApimachineryPkgApisMetaV1ObjectMeta;
   /** spec
-   * CopyAppliance specification.
-
-The appliance VM is a clone of Template, named after the CopyAppliance
-itself, and that name is how an operator recognizes the VM in the vSphere
-inventory. The controller finds it again by the moRef recorded in the status.
+   * CopyApplianceSpec configures an appliance VM named after the CopyAppliance.
    *
    * @required {false}
    */

@@ -19,7 +19,7 @@ public key is expected to be installed in the appliance image already.
 
 The mutual-TLS material the appliance serves its exports with is read from
 the data keys named for the files the appliance expects (see
-pkg&#x2F;nbd-container&#x2F;announce). The controller installs the CA and the
+pkg&#x2F;nbd&#x2F;announce). The controller installs the CA and the
 server half on the appliance and keeps the client half to query the
 exports with.
 
