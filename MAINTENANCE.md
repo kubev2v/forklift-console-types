@@ -371,7 +371,7 @@ Track which upstream versions are currently included. **Update this table after 
 | Source | Current Version | Last Updated | Updated By |
 |--------|-----------------|--------------|------------|
 
-| Forklift | main (b193fa0de) | 2026-NOV-30 | oahronso |
+| Forklift | main (eb612b1) | 2026-DEC-10 | slucidi |
 | Kubernetes | v1.37.1 | 2026-SEP-29 | aturgema (made with cursor) |
 | KubeVirt | v1.9.0 | 2026-SEP-29 | aturgema (made with cursor) |
 | CDI | v1.66.1 | 2026-SEP-29 | aturgema (made with cursor) |

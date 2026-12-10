@@ -11,15 +11,14 @@
  */
 
 import { V1beta1CopyApplianceSpecAttachDisks } from './V1beta1CopyApplianceSpecAttachDisks';
-import { V1beta1CopyApplianceSpecProvider } from './V1beta1CopyApplianceSpecProvider';
+import { V1beta1CopyApplianceSpecCopyApplianceTemplate } from './V1beta1CopyApplianceSpecCopyApplianceTemplate';
+import { V1beta1CopyApplianceSpecDatastore } from './V1beta1CopyApplianceSpecDatastore';
+import { V1beta1CopyApplianceSpecFolder } from './V1beta1CopyApplianceSpecFolder';
+import { V1beta1CopyApplianceSpecResourcePool } from './V1beta1CopyApplianceSpecResourcePool';
 import { V1beta1CopyApplianceSpecSecret } from './V1beta1CopyApplianceSpecSecret';
 
 /**
- * CopyAppliance specification.
-
-The appliance VM is a clone of Template, named after the CopyAppliance
-itself, and that name is how an operator recognizes the VM in the vSphere
-inventory. The controller finds it again by the moRef recorded in the status.
+ * CopyApplianceSpec configures an appliance VM named after the CopyAppliance.
  *
  * @export
  */
@@ -30,46 +29,30 @@ export interface V1beta1CopyApplianceSpec {
    * @required {false}
    */
   attachDisks?: V1beta1CopyApplianceSpecAttachDisks[];
-  /** containerImage
-   * Fully qualified pull spec for the container image loaded into the
-appliance's podman store. A setup pod reads the image and streams it to
-the appliance over SSH, so the appliance needs no registry access of its
-own. The pod carries no credential, so the image has to be readable
-without one.
+  /** copyApplianceTemplate
+   * CopyApplianceTemplate that supplies the source provider and the vSphere VM template to clone. Namespace defaults to the appliance namespace.
    *
    * @required {true}
    */
-  containerImage: string;
-  /** datacenter
-   * Datacenter in which the appliance VM is created.
+  copyApplianceTemplate: V1beta1CopyApplianceSpecCopyApplianceTemplate;
+  /** datastore
+   * Datastore for the appliance VM home directory, identified by managed object ID.
+   *
+   * @required {true}
+   */
+  datastore: V1beta1CopyApplianceSpecDatastore;
+  /** folder
+   * Target VM folder, identified by managed object ID.
+   *
+   * @required {true}
+   */
+  folder: V1beta1CopyApplianceSpecFolder;
+  /** resourcePool
+   * Resource pool for the clone, identified by managed object ID. If omitted, the clone uses the root pool of the template host's compute resource.
    *
    * @required {false}
    */
-  datacenter?: string;
-  /** datastore
-   * Datastore that holds the appliance VM home directory.
-   *
-   * @required {true}
-   */
-  datastore: string;
-  /** folder
-   * Inventory folder in which the appliance VM is created.
-   *
-   * @required {true}
-   */
-  folder: string;
-  /** provider
-   * Source provider in which the appliance VM is created.
-   *
-   * @required {true}
-   */
-  provider: V1beta1CopyApplianceSpecProvider;
-  /** resourcePool
-   * Resource pool in which the appliance VM is created.
-   *
-   * @required {true}
-   */
-  resourcePool: string;
+  resourcePool?: V1beta1CopyApplianceSpecResourcePool;
   /** secret
    * Secret holding everything the controller reaches the appliance with.
 Name is required; Namespace defaults to the CopyAppliance namespace.
@@ -79,7 +62,7 @@ public key is expected to be installed in the appliance image already.
 
 The mutual-TLS material the appliance serves its exports with is read from
 the data keys named for the files the appliance expects (see
-pkg/nbd-container/announce). The controller installs the CA and the
+pkg/nbd/announce). The controller installs the CA and the
 server half on the appliance and keeps the client half to query the
 exports with.
 
@@ -89,13 +72,4 @@ the guest address (nbds://). CA key stays in this secret for that mint.
    * @required {true}
    */
   secret: V1beta1CopyApplianceSpecSecret;
-  /** template
-   * Inventory path of the VM template the appliance is cloned from. The
-template supplies the root disk, so it must support the controller its
-disks are attached to, and the one network the appliance is reached on,
-which the clone inherits as-is.
-   *
-   * @required {true}
-   */
-  template: string;
 }

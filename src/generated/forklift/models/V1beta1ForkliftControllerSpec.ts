@@ -186,6 +186,20 @@ Required for centralized AAP connection together with aap_token_secret_name.
    * @required {350Mi}
    */
   controller_container_requests_memory?: string;
+  /** controller_conversion_pod_pending_timeout
+   * How long (in minutes) a conversion pod may stay in Pending before the
+controller fails it. 0 disables the timeout. Defaults to 5 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_conversion_pod_pending_timeout?: number;
+  /** controller_cors_allowed_origins
+   *
+   * @required {false}
+   */
+  controller_cors_allowed_origins?: string[];
   /** controller_filesystem_overhead
    * Filesystem overhead percentage.
    *
@@ -195,6 +209,14 @@ Required for centralized AAP connection together with aap_token_secret_name.
    * @originalType {integer}
    */
   controller_filesystem_overhead?: number;
+  /** controller_hook_retry
+   * Hook job failure/retry limit. Defaults to 3 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_hook_retry?: number;
   /** controller_host_lease_duration_seconds
    * Host lease duration in seconds.
    *
@@ -227,12 +249,27 @@ Required for centralized AAP connection together with aap_token_secret_name.
    * @required {30s}
    */
   controller_hyperv_validation_timeout?: string;
+  /** controller_hyperv_warm_copy_scratch_factor
+   * HyperV warm-copy delta staging ephemeral-storage request as a fraction of
+the largest PVC capacity. Defaults to 0.3 when unset. Must be > 0.
+   *
+   * @required {false}
+   */
+  controller_hyperv_warm_copy_scratch_factor?: number;
   /** controller_image_fqin
    * Controller pod image. Optional. If left empty, the operator automatically sets this from the release payload.
    *
    * @required {false}
    */
   controller_image_fqin?: string;
+  /** controller_importer_retry
+   * Importer pod retry limit. Defaults to 3 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_importer_retry?: number;
   /** controller_log_level
    * Log verbosity level.
    *
@@ -294,6 +331,34 @@ When false, uses unqualified nad-name when NAD is in same namespace as target VM
    * @originalType {string}
    */
   controller_multus_network_name_always_qualified?: 'true' | 'false';
+  /** controller_netapp_shift_disk_perms_init_limits_cpu
+   * NetApp Shift disk-permission init container CPU limit. Defaults to 200m when unset.
+   *
+   * @required {false}
+   * @pattern {^[0-9]+(\.[0-9]+)?(m|k|M|G|T|P|E|Ki|Mi|Gi|Ti|Pi|Ei)?$}
+   */
+  controller_netapp_shift_disk_perms_init_limits_cpu?: string;
+  /** controller_netapp_shift_disk_perms_init_limits_memory
+   * NetApp Shift disk-permission init container memory limit. Defaults to 64Mi when unset.
+   *
+   * @required {false}
+   * @pattern {^[0-9]+(\.[0-9]+)?(m|k|M|G|T|P|E|Ki|Mi|Gi|Ti|Pi|Ei)?$}
+   */
+  controller_netapp_shift_disk_perms_init_limits_memory?: string;
+  /** controller_netapp_shift_disk_perms_init_requests_cpu
+   * NetApp Shift disk-permission init container CPU request. Defaults to 10m when unset.
+   *
+   * @required {false}
+   * @pattern {^[0-9]+(\.[0-9]+)?(m|k|M|G|T|P|E|Ki|Mi|Gi|Ti|Pi|Ei)?$}
+   */
+  controller_netapp_shift_disk_perms_init_requests_cpu?: string;
+  /** controller_netapp_shift_disk_perms_init_requests_memory
+   * NetApp Shift disk-permission init container memory request. Defaults to 32Mi when unset.
+   *
+   * @required {false}
+   * @pattern {^[0-9]+(\.[0-9]+)?(m|k|M|G|T|P|E|Ki|Mi|Gi|Ti|Pi|Ei)?$}
+   */
+  controller_netapp_shift_disk_perms_init_requests_memory?: string;
   /** controller_ocp_pvc_name_template
    * Global default Go template for generating PVC names during OpenShift (OCP) migrations.
 Used when the Plan-level pvcNameTemplate is empty. When this field is also empty,
@@ -318,6 +383,14 @@ Example: "\{\{.SourcePVCNamespace\}\}-\{\{.SourcePVCName\}\}"
    * @originalType {string}
    */
   controller_ovirt_warm_migration?: 'true' | 'false';
+  /** controller_policy_agent_worker_limit
+   * Policy agent worker limit. Defaults to 10 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_policy_agent_worker_limit?: number;
   /** controller_precopy_interval
    * Precopy interval in minutes.
    *
@@ -327,6 +400,14 @@ Example: "\{\{.SourcePVCNamespace\}\}-\{\{.SourcePVCName\}\}"
    * @originalType {integer}
    */
   controller_precopy_interval?: number;
+  /** controller_provider_pending_timeout_seconds
+   * Provider validation pending timeout in seconds. Defaults to 120 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_provider_pending_timeout_seconds?: number;
   /** controller_pvc_name_template
    * Global default Go template for generating PVC names during non-OCP migrations.
 Used when the Plan-level pvcNameTemplate is empty. When this field is also empty,
@@ -387,6 +468,15 @@ Example: "\{\{trunc 10 .PlanName\}\}-\{\{.TargetVmName\}\}-\{\{.DiskIndex\}\}"
    * @originalType {integer}
    */
   controller_snapshot_status_check_rate_seconds?: number;
+  /** controller_stale_conversion_timeout
+   * How long (in seconds) to wait for a stale conversion pod/CR to finish
+terminating before force-deleting it. Defaults to 180 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_stale_conversion_timeout?: number;
   /** controller_static_udn_ip_addresses
    * Enable static UDN IP addresses feature.
    *
@@ -427,6 +517,14 @@ Example: "\{\{trunc 10 .PlanName\}\}-\{\{.TargetVmName\}\}-\{\{.DiskIndex\}\}"
    * @originalType {string}
    */
   controller_vsphere_incremental_backup?: 'true' | 'false';
+  /** controller_vsphere_tag_fetch_concurrency
+   * vSphere tag fetch concurrency. Defaults to 10 when unset.
+   *
+   * @required {false}
+   * @format {int32}
+   * @originalType {integer}
+   */
+  controller_vsphere_tag_fetch_concurrency?: number;
   /** controller_windows_reboot_timeout
    * Timeout in seconds for the wait-for-reboot step.
    *
@@ -436,14 +534,6 @@ Example: "\{\{trunc 10 .PlanName\}\}-\{\{.TargetVmName\}\}-\{\{.DiskIndex\}\}"
    * @originalType {integer}
    */
   controller_windows_reboot_timeout?: number;
-  /** copy_appliance_container_image_fqin
-   * Fully-qualified nbd-container image loaded onto copy appliances
-(e.g. "quay.io/kubev2v/nbd-container:latest"). The setup pod that reads
-it carries no registry credential, so it has to be readable without one.
-   *
-   * @required {false}
-   */
-  copy_appliance_container_image_fqin?: string;
   /** copy_appliance_ssh_user
    * SSH user the controller logs in to copy appliances as. Defaults to root.
    *
@@ -744,6 +834,14 @@ it carries no registry credential, so it has to be readable without one.
    * @required {360s}
    */
   inventory_route_timeout?: string;
+  /** inventory_service_scheme
+   * Scheme used to reach the inventory service (http or https).
+Defaults to https when unset.
+   *
+   * @required {false}
+   * @originalType {string}
+   */
+  inventory_service_scheme?: 'http' | 'https';
   /** k8s_cluster
    * Whether running on Kubernetes (vs OpenShift).
    *
@@ -992,6 +1090,12 @@ it carries no registry credential, so it has to be readable without one.
    * @required {false}
    */
   populator_controller_image_fqin?: string;
+  /** populator_nutanix_nfs_image_fqin
+   * Nutanix NFS populator image. Optional. If left empty, the operator automatically sets this from the release payload.
+   *
+   * @required {false}
+   */
+  populator_nutanix_nfs_image_fqin?: string;
   /** populator_openstack_image_fqin
    * OpenStack populator image. Optional. If left empty, the operator automatically sets this from the release payload.
    *

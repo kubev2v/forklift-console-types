@@ -11,11 +11,11 @@
  */
 
 /**
- * Source provider in which the appliance VM is created.
+ * CopyApplianceTemplate that supplies the source provider and the vSphere VM template to clone. Namespace defaults to the appliance namespace.
  *
  * @export
  */
-export interface V1beta1CopyApplianceSpecProvider {
+export interface V1beta1CopyApplianceSpecCopyApplianceTemplate {
   /** apiVersion
    * API version of the referent.
    *
